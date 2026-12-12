@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.ComposeNavigator
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -165,8 +166,14 @@ fun AttoNavHost(
             AppUiState.ShownScreen.OVERVIEW -> {
                 if (!destination.hasRoute<AttoDestination.DesktopMain>()) {
                     onAuthenticationNavigation()
-                    // Locking leaves the wallet below login so its ViewModels and saved tab survive.
-                    if (!navController.popBackStack<AttoDestination.DesktopMain>(inclusive = false)) {
+                    val backStack =
+                        navController.navigatorProvider
+                            .getNavigator(ComposeNavigator::class)
+                            .backStack.value
+                    // Locking keeps the wallet entry so its ViewModels and saved tab survive.
+                    if (backStack.any { it.destination.hasRoute<AttoDestination.DesktopMain>() }) {
+                        navController.popBackStack<AttoDestination.DesktopMain>(inclusive = false)
+                    } else {
                         navController.resetTo(AttoDestination.DesktopMain)
                     }
                 }
