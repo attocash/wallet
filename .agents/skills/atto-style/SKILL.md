@@ -1,6 +1,12 @@
 ---
-name: atto-style
-description: Match this wallet project's Atto visual style for Jetpack Compose screens and shared UI. Use when creating or editing Compose screens, cards, panels, onboarding flows, transaction pages, or responsive layouts in this repo so new work follows same dark premium look, spacing rhythm, typography, and restrained accent use.
+name: "atto-style"
+version: "1.0.0"
+description: "Match this wallet project's Atto visual style for Jetpack Compose screens and shared UI. Use when creating or editing Compose screens, cards, panels, onboarding flows, transaction pages, or responsive layouts in this repo so new work follows same dark premium look, spacing rhythm, typography, and restrained accent use."
+license: "BSD-3-Clause"
+compatibility: "Atto Wallet Jetpack Compose project"
+metadata:
+  scope: "repo-local"
+  workflow: "wallet UI"
 ---
 
 # Atto Style
@@ -41,6 +47,11 @@ Keep screens dark, calm, premium, and structured. Use gold and semantic accents 
 - On wide screens, prefer two-column layout: fixed-width primary panel plus flexible secondary panel.
 - On compact screens, stack same sections in same order.
 - Keep spacing steady. Common gaps: `16.dp`, `24.dp`, `32.dp`.
+
+## Async Screen Layout
+
+- Finish loading or unlocking the local configuration that determines which panels and actions appear before rendering that screen. Keep the previous screen visible during that handoff. Fill in later network values within space sized for their settled content.
+- To verify a layout shift, independently delay the relevant configuration or data. Compare the position and size of the same visible headings, panels, and actions from the first screen frame through the settled state. Exercise compact and wide layouts with long values and single- and multi-account cases where relevant. Check that values fit and that the transition has no blank or spinner-only frame.
 
 ## Typography Rules
 
