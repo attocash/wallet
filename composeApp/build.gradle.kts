@@ -195,30 +195,20 @@ kotlin {
         }
         wasmJsMain.dependencies {
             implementation(libs.atto.commons.worker.web)
-            implementation("org.jetbrains.kotlinx:kotlinx-browser:0.5.0")
+            implementation("org.jetbrains.kotlinx:kotlinx-browser:0.6.1")
             implementation(libs.sqlite.web)
-            implementation(npm("zxing-cpp-qr", layout.projectDirectory.dir("zxing-cpp-qr").asFile))
-            implementation(npm("password-crypto-worker", layout.projectDirectory.dir("password-crypto-worker").asFile))
-            implementation(
-                npm(
-                    "sqlite-web-worker",
-                    layout.projectDirectory.dir("sqlite-web-worker").asFile,
-                ),
-            )
-            implementation(
-                devNpm(
-                    "html-webpack-plugin",
-                    "5.6.7",
-                ),
-            )
+            npm("zxing-cpp-qr", layout.projectDirectory.dir("zxing-cpp-qr").asFile)
+            npm("password-crypto-worker", layout.projectDirectory.dir("password-crypto-worker").asFile)
+            npm("sqlite-web-worker", layout.projectDirectory.dir("sqlite-web-worker").asFile)
+            npmDev("html-webpack-plugin", "5.6.7")
         }
 
         wasmJsTest.dependencies {
             // Produce legacy fixtures with the original serializer to verify storage compatibility.
             implementation(libs.androidx.datastore.core.okio)
             implementation(libs.androidx.datastore.preferences.core)
-            implementation(devNpm("puppeteer", "latest"))
-            implementation(devNpm("hash-wasm", "4.12.0"))
+            npmDev("puppeteer", "latest")
+            npmDev("hash-wasm", "4.12.0")
         }
     }
 
@@ -249,10 +239,9 @@ tasks.withType<Sync>().matching { it.name.startsWith("wasmJsBrowser") && it.name
 
 android {
     namespace = "cash.atto.wallet"
-    compileSdk =
-        libs.versions.android.compileSdk
-            .get()
-            .toInt()
+    compileSdk {
+        version = release(libs.versions.android.compileSdk.get().toInt()) { minorApiLevel = 1 }
+    }
 
     sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
     sourceSets["main"].res.srcDirs("src/androidMain/res")

@@ -18,11 +18,14 @@ internal class TimedAttoNodeClient(
         lastPublishMs = null
     }
 
-    override suspend fun publish(transaction: AttoTransaction) {
+    override suspend fun publish(
+        transaction: AttoTransaction,
+        deduplicate: Boolean,
+    ) {
         unlockedWallet.ensureActive()
         currentCoroutineContext().ensureActive()
         val started = TimeSource.Monotonic.markNow()
-        delegate.publish(transaction)
+        delegate.publish(transaction, deduplicate)
         lastPublishMs = started.elapsedNow().inWholeMilliseconds
     }
 }

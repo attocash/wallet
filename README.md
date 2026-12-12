@@ -33,9 +33,9 @@ If you are deciding where to spend time, assume the web build is the source of t
 
 ## Tech Stack
 
-- Kotlin `2.3.20`
-- Compose Multiplatform `1.10.3`
-- Android Gradle Plugin `8.13.0`
+- Kotlin `2.5.0`
+- Compose Multiplatform `1.13.0`
+- Android Gradle Plugin `9.5.2`
 - Koin for DI and view model wiring
 - Compose Navigation for typed routes, screen lifecycles, and browser history
 - Ktor for HTTP access to Atto projections
@@ -107,7 +107,7 @@ Recommended local setup:
 Notes:
 
 - CI uses Temurin Java 17.
-- Android is configured with `minSdk 26`, `targetSdk 36`, and `compileSdk 36`.
+- Android is configured with `minSdk 26`, `targetSdk 36`, and `compileSdk 37.1`.
 - The web target depends on npm packages under `composeApp/sqlite-web-worker/`.
 - Camera-based QR scanning on web generally needs `localhost` or HTTPS.
 
